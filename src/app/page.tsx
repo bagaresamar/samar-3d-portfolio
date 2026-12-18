@@ -21,6 +21,10 @@ const accentColors = [
   "#b5f34d",
 ];
 
+const GITHUB_URL = "https://github.com/bagaresamar";
+const LINKEDIN_URL =
+  "https://www.linkedin.com/in/bagare-samar-6040742b6/";
+const EMAIL = "bagaresamar@gmail.com";
 const RESUME_URL = "/Samar_Bagare_Resume_Updated-1-1.pdf";
 
 const toolkit = [
@@ -102,9 +106,7 @@ export default function Home() {
   const introWheelLock = useRef(0);
   const scrollFrame = useRef<number | null>(null);
 
-  // =========================================
-  // CINEMATIC INTRO CONTROLS
-  // =========================================
+  // CINEMATIC INTRO
 
   const handleIntroAdvance = (direction: number) => {
     const now = Date.now();
@@ -154,9 +156,7 @@ export default function Home() {
     introTouchStart.current = null;
   };
 
-  // =========================================
   // INTRO SCROLL LOCK
-  // =========================================
 
   useEffect(() => {
     document.body.style.overflow = introDone ? "" : "hidden";
@@ -166,9 +166,7 @@ export default function Home() {
     };
   }, [introDone]);
 
-  // =========================================
-  // CLOCK + CURSOR + SCROLL + OBSERVERS
-  // =========================================
+  // CLOCK, CURSOR, SCROLL AND OBSERVERS
 
   useEffect(() => {
     const updateClock = () => {
@@ -224,6 +222,7 @@ export default function Home() {
 
     revealElements.forEach((element, index) => {
       const delay = Math.min(index % 5, 4) * 90;
+
       (element as HTMLElement).style.setProperty(
         "--reveal-delay",
         `${delay}ms`
@@ -272,9 +271,7 @@ export default function Home() {
     ].forEach((id) => {
       const element = document.getElementById(id);
 
-      if (element) {
-        sectionObserver.observe(element);
-      }
+      if (element) sectionObserver.observe(element);
     });
 
     return () => {
@@ -292,9 +289,7 @@ export default function Home() {
     };
   }, []);
 
-  // =========================================
   // 3D PLAYGROUND
-  // =========================================
 
   const handlePlaygroundMove = (event: MouseEvent<HTMLDivElement>) => {
     const rect = event.currentTarget.getBoundingClientRect();
@@ -312,9 +307,7 @@ export default function Home() {
     setRotation({ x: 0, y: 0 });
   };
 
-  // =========================================
   // MAGNETIC BUTTON EFFECT
-  // =========================================
 
   const handleMagneticMove = (event: MouseEvent<HTMLAnchorElement>) => {
     const rect = event.currentTarget.getBoundingClientRect();
@@ -330,9 +323,7 @@ export default function Home() {
     event.currentTarget.style.transform = "";
   };
 
-  // =========================================
   // PROJECT CARD 3D TILT
-  // =========================================
 
   const handleProjectMove = (event: MouseEvent<HTMLAnchorElement>) => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -355,9 +346,7 @@ export default function Home() {
     event.currentTarget.style.transform = "";
   };
 
-  // =========================================
-  // MAIN WEBSITE
-  // =========================================
+  // WEBSITE
 
   return (
     <main
@@ -370,8 +359,6 @@ export default function Home() {
         } as CSSProperties
       }
     >
-      {/* CINEMATIC GREETING INTRO */}
-
       {!introDone && (
         <div
           className={`intro-cinematic greeting-theme-${greetingIndex}`}
@@ -424,13 +411,9 @@ export default function Home() {
         </div>
       )}
 
-      {/* SCROLL PROGRESS */}
-
       <div className="scroll-progress">
         <span style={{ width: `${progress}%` }} />
       </div>
-
-      {/* ANIMATED BACKGROUND */}
 
       <div className="liquid-bg">
         <i />
@@ -440,8 +423,6 @@ export default function Home() {
       </div>
 
       <div className="background-overlay" />
-
-      {/* CUSTOM CURSOR */}
 
       <div
         className="cursor-dot"
@@ -535,6 +516,28 @@ export default function Home() {
                 onMouseLeave={handleMagneticLeave}
               >
                 Download Resume <span>↓</span>
+              </a>
+
+              <a
+                className="pill glass magnetic-link"
+                href={GITHUB_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onMouseMove={handleMagneticMove}
+                onMouseLeave={handleMagneticLeave}
+              >
+                GitHub Profile <span>↗</span>
+              </a>
+
+              <a
+                className="pill glass magnetic-link"
+                href={LINKEDIN_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onMouseMove={handleMagneticMove}
+                onMouseLeave={handleMagneticLeave}
+              >
+                LinkedIn <span>↗</span>
               </a>
             </div>
           </div>
@@ -733,7 +736,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* FULL WIDTH LINKEDIN MARQUEE */}
+      {/* LINKEDIN MARQUEE */}
 
       <section className="linkedin-section">
         <div className="linkedin-orb orb-one" />
@@ -741,7 +744,7 @@ export default function Home() {
 
         <a
           className="linkedin-liquid-link"
-          href="https://www.linkedin.com/in/bagare-samar-6040742b6/"
+          href={LINKEDIN_URL}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Connect with Samar on LinkedIn"
@@ -786,10 +789,11 @@ export default function Home() {
           {projects.map((project) => (
             <a
               className="project-card glass reveal"
-              href="https://github.com/samarbagare"
+              href={GITHUB_URL}
               target="_blank"
               rel="noopener noreferrer"
               key={project.number}
+              aria-label={`Explore ${project.title} on GitHub`}
               onMouseMove={handleProjectMove}
               onMouseLeave={handleProjectLeave}
               style={{
@@ -810,7 +814,7 @@ export default function Home() {
                 </span>
 
                 <span className="project-hover-open">
-                  VIEW PROJECT ↗
+                  VIEW ON GITHUB ↗
                 </span>
               </div>
 
@@ -838,6 +842,19 @@ export default function Home() {
         <div className="coming-soon">
           <span>MORE BUILDING IN PROGRESS</span>
           <span>COMING SOON</span>
+        </div>
+
+        <div className="github-more reveal">
+          <a
+            className="pill glass magnetic-link"
+            href={GITHUB_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            onMouseMove={handleMagneticMove}
+            onMouseLeave={handleMagneticLeave}
+          >
+            Explore all repositories <span>↗</span>
+          </a>
         </div>
       </section>
 
@@ -883,7 +900,7 @@ export default function Home() {
 
         <a
           className="pill glass magnetic-link"
-          href="mailto:bagaresamar@gmail.com"
+          href={`mailto:${EMAIL}`}
           onMouseMove={handleMagneticMove}
           onMouseLeave={handleMagneticLeave}
         >
@@ -891,23 +908,19 @@ export default function Home() {
         </a>
 
         <div className="socials">
-          <a
-            href="https://github.com/samarbagare"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
             GITHUB ↗
           </a>
 
           <a
-            href="https://www.linkedin.com/in/bagare-samar-6040742b6/"
+            href={LINKEDIN_URL}
             target="_blank"
             rel="noopener noreferrer"
           >
             LINKEDIN ↗
           </a>
 
-          <a href="mailto:bagaresamar@gmail.com">EMAIL ↗</a>
+          <a href={`mailto:${EMAIL}`}>EMAIL ↗</a>
         </div>
       </section>
 
@@ -919,8 +932,6 @@ export default function Home() {
         <span className="footer-clock">AHMEDABAD {clock}</span>
         <a href="#hero">BACK TO TOP ↑</a>
       </footer>
-
-      {/* BACK TO TOP */}
 
       <a className="back-to-top glass" href="#hero" aria-label="Back to top">
         ↑
