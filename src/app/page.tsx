@@ -599,7 +599,7 @@ export default function Home() {
 
           <div className="experience glass">
             <span>MAR 2026 — JUN 2026</span>
-            <h3>Software Engineer Intern</h3>
+            <h3>AI Intern</h3>
             <p>Cybercom Creation</p>
             <p>Web Scraping · Ahmedabad, India</p>
           </div>
@@ -873,7 +873,7 @@ export default function Home() {
           <span className="journey-date">MAR 2026 — JUN 2026</span>
 
           <div>
-            <h3>Software Engineer Intern</h3>
+            <h3>AI Intern</h3>
             <p>Cybercom Creation · Ahmedabad, India</p>
             <span>Web Scraping</span>
           </div>
