@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-## Getting Started
+# Samar Bagare — 3D Portfolio
 
-First, run the development server:
+A modern, interactive portfolio showcasing my work, skills, projects, and experience in AI engineering and creative web development.
+
+## Live Portfolio
+
+https://samar-3d-portfolio.vercel.app/
+
+## About Me
+
+I'm Samar Bagare, an AI Engineer and developer interested in building intelligent applications, interactive web experiences, and creative digital products.
+
+## Tech Stack
+
+- Next.js
+- React.js
+- TypeScript
+- Tailwind CSS
+- JavaScript
+- CSS Animations
+- Git & GitHub
+
+## Features
+
+- Interactive 3D-inspired portfolio
+- Smooth scrolling animations
+- Custom cursor interactions
+- Responsive design
+- Project showcase
+- Skills and experience sections
+- Contact and social links
+
+## Run Locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000 in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Repository
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+https://github.com/bagaresamar/samar-3d-portfolio
 
-## Learn More
+## Connect With Me
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- GitHub: https://github.com/bagaresamar
+- LinkedIn: https://www.linkedin.com/in/bagare-samar-6040742b6/
+- Email: bagaresamar@gmail.com
